@@ -1,0 +1,3 @@
+prefname,ra,dec,uncmaja,uncmina,uncposa,gallon,gallat,pos_bibcode,prefphytype,z,zunc,z_bibcode,zflag,n_crosref,n_notes,n_gphot,n_posd,n_zdf,n_ddf,n_dist,n_class,n_images,n_spectra,objid,type_key
+"WISEA J212318.97-244026.6",320.8290544,-24.6740612,0.20425,0.202,0.0,23.6868067996719,-43.4654987430444,"2013wise.rept....1C","G",,,,,5,0,23,4,0,0,0,0,0,0,4160735,55
+"WISEA J212319.69-244039.2",320.8320764,-24.6775695,0.10875,0.10325,90.0,23.6831022032322,-43.4690512196043,"2013wise.rept....1C",,,,,,3,0,22,3,0,0,0,0,0,0,211145858,

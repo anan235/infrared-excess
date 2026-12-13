@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:stc="http://www.ivoa.net/xml/STC/v1.30" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/STC/v1.30 http://www.ivoa.net/xml/STC/v1.30">
+  <RESOURCE type="results">
+    <INFO name="QUERY_STATUS" value="OK"/>
+    <INFO name="SERVICE_PROTOCOL" value="1.0">SSAP</INFO>
+    <PARAM name="INPUT:POS" datatype="char" arraysize="*" unit="deg" value="">
+      <DESCRIPTION>Search region center in the form &quot;ra,dec&quot; where the right ascension
+ra and declination dec are given in decimal degrees in the ICRS coordinate
+ system. Embedded whitespace is not allowed.</DESCRIPTION>
+    </PARAM>
+    <PARAM name="INPUT:SIZE" datatype="char" arraysize="*" unit="deg" value="2.77777777778e-3">
+      <DESCRIPTION>The diameter of the search region specified in decimal degrees.</DESCRIPTION>
+    </PARAM>
+    <PARAM name="INPUT:BAND" datatype="char" arraysize="*" unit="m" value="">
+      <DESCRIPTION>The desired wavelength range in units of meters.
+If a single numerical value is specified, it matches any spectrum for which the spectral coverage includes the specified value.
+If a range of wavelengths is given, a dataset matches if any portion of its spectral range overlaps the given spectral range. Ranges are specified as min/max.</DESCRIPTION>
+    </PARAM>
+    <PARAM name="INPUT:TIME" datatype="char" arraysize="*" value="">
+      <DESCRIPTION>The UTC value specified may be a single value or a range.
+If a single value is specified it matches any dataset for which the time coverage includes the specified value.
+If a two valued range is given, a dataset matches if any portion of it overlaps the given temporal region.
+An imprecise value such as yyyy indicates the entire period specified, e.g., 1990-2000 would match any dataset overlapping the range from the beginning of 1990 to the end of 2000.</DESCRIPTION>
+    </PARAM>
+    <PARAM name="INPUT:COLLECTION" datatype="char" arraysize="*" value="">
+      <DESCRIPTION>This identifies the group of data that an observation belongs to.</DESCRIPTION>
+    </PARAM>
+    <PARAM name="INPUT:RESPONSEFORMAT" datatype="char" arraysize="*" value="votable">
+      <DESCRIPTION>The RESPONSEFORMAT parameter specifies what type of output the service will return. The default is VOTable, but many options are available.</DESCRIPTION>
+      <VALUES>
+        <OPTION value="FITS"/>
+        <OPTION value="IPAC_TABLE"/>
+        <OPTION value="HDF5"/>
+        <OPTION value="VOTABLE"/>
+        <OPTION value="JSON"/>
+        <OPTION value="CSV"/>
+        <OPTION value="TSV"/>
+        <OPTION value="TEXT"/>
+        <OPTION value="HTML"/>
+        <OPTION value="POSTGRES"/>
+        <OPTION value="SQLITE"/>
+        <OPTION value="ORACLE"/>
+        <OPTION value="DB"/>
+      </VALUES>
+    </PARAM>
+    <PARAM name="INPUT:FORMAT" datatype="char" arraysize="*" value="ALL">
+      <DESCRIPTION>This defines the data formats the user wants to retrieve.
+The value is a comma-delimited list</DESCRIPTION>
+      <VALUES>
+        <OPTION value="ALL"/>
+        <OPTION value="COMPLIANT"/>
+        <OPTION value="NATIVE"/>
+        <OPTION value="VOTABLE"/>
+        <OPTION value="FITS"/>
+        <OPTION value="XML"/>
+        <OPTION value="GRAPHIC"/>
+        <OPTION value="METADATA"/>
+      </VALUES>
+    </PARAM>
+    <PARAM name="INPUT:SPECRP" datatype="char" arraysize="*" value="">
+      <DESCRIPTION>The minimum spectral resolving power.</DESCRIPTION>
+    </PARAM>
+    <PARAM name="INPUT:PUBDID" datatype="char" arraysize="*" value="">
+      <DESCRIPTION>The IVOA publisher’s dataset identifier, assigned by the publisher of a dataset.</DESCRIPTION>
+    </PARAM>
+    <PARAM name="INPUT:TARGETNAME" datatype="char" arraysize="*" value="">
+      <DESCRIPTION>Target Name</DESCRIPTION>
+    </PARAM>
+    <PARAM name="INPUT:TIMERES" datatype="char" arraysize="*" unit="s" value="">
+      <DESCRIPTION>The minimum time resolution</DESCRIPTION>
+    </PARAM>
+    <TABLE>
+      <FIELD name="s_ra" datatype="double" ID="col_0" ucd="pos.eq.ra" unit="deg" utype="ssa:char.spatialaxis.coverage.location.coord.position2d.value2.c1">
+        <DESCRIPTION>Central Spatial Position in ICRS Right ascension</DESCRIPTION>
+      </FIELD>
+      <FIELD name="s_dec" datatype="double" ID="col_1" ucd="pos.eq.dec" unit="deg" utype="ssa:char.spatialaxis.coverage.location.coord.position2d.value2.c2">
+        <DESCRIPTION>Central Spatial Position in ICRS Declination</DESCRIPTION>
+      </FIELD>
+      <FIELD name="facility_name" datatype="char" arraysize="*" ID="col_2" ucd="meta.id;instr.tel" utype="caom:observation.facility.name">
+        <DESCRIPTION>Name of telescope used to acquire observation</DESCRIPTION>
+      </FIELD>
+      <FIELD name="dataid_instrument" datatype="char" arraysize="*" ID="col_3" ucd="meta.id;instr" utype="ssa:dataid.instrument">
+        <DESCRIPTION>Instrument name</DESCRIPTION>
+      </FIELD>
+      <FIELD name="dataproduct_subtype" datatype="char" arraysize="*" ID="col_4" ucd="meta.code" utype="caom:artifact.producttype">
+        <DESCRIPTION>Product type (e.g. science, calibration, auxiliary, preview, info)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="calib_level" datatype="short" ID="col_5" ucd="meta.code;obs.calib" utype="caom:plane.calibrationlevel">
+        <DESCRIPTION>Calibration level of the observation: in {0, 1, 2, 3, 4}</DESCRIPTION>
+      </FIELD>
+      <FIELD name="dataset_type" datatype="char" arraysize="*" ID="col_6" utype="ssa:dataset.type">
+        <DESCRIPTION>Type of dataset</DESCRIPTION>
+      </FIELD>
+      <FIELD name="dataid_bandpass" datatype="char" arraysize="*" ID="col_7" ucd="instr.bandpass" utype="ssa:dataid.bandpass">
+        <DESCRIPTION>Bandpass name, e.g., filter</DESCRIPTION>
+      </FIELD>
+      <FIELD name="curation_publisherdid" datatype="char" arraysize="*" ID="col_8" ucd="meta.ref.url;meta.curation" utype="ssa:curation.publisherdid">
+        <DESCRIPTION>Publisher&apos;s ID for the dataset</DESCRIPTION>
+      </FIELD>
+      <FIELD name="min_wavelength" datatype="double" ID="col_9" precision="E5" ucd="em.wl;stat.min" unit="m" utype="ssa:char.spectralaxis.coverage.bounds.start">
+        <DESCRIPTION>Start in spectral coordinate</DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_wavelength" datatype="double" ID="col_10" precision="E5" ucd="em.wl;stat.max" unit="m" utype="ssa:char.spectralaxis.coverage.bounds.stop">
+        <DESCRIPTION>Stop in spectral coordinate</DESCRIPTION>
+      </FIELD>
+      <FIELD name="spec_rp" datatype="double" ID="col_11" precision="F6" ucd="spec.resolution" utype="ssa:char.spectralaxis.respower">
+        <DESCRIPTION>Resolving power, i.e. W divided by dW</DESCRIPTION>
+      </FIELD>
+      <FIELD name="spec_val" datatype="double" ID="col_12" precision="E5" ucd="em.wl;instr.bandpass" unit="m" utype="ssa:char.spectralaxis.coverage.location.value">
+        <DESCRIPTION>Midpoint of Spectral coord range</DESCRIPTION>
+      </FIELD>
+      <FIELD name="spec_bw" datatype="double" ID="col_13" precision="E5" ucd="em.wl;instr.bandwidth" unit="m" utype="ssa:char.spectralaxis.coverage.bounds.extent">
+        <DESCRIPTION>Width of spectrum</DESCRIPTION>
+      </FIELD>
+      <FIELD name="energy_transition_species" datatype="char" arraysize="*" ID="col_14" ucd="phys.atmol.element" utype="caom:plane.energy.transition.species">
+        <DESCRIPTION>atom or molecule</DESCRIPTION>
+      </FIELD>
+      <FIELD name="energy_transition_transition" datatype="char" arraysize="*" ID="col_15" ucd="phys.atmol.transition" utype="caom:plane.energy.transition.transition">
+        <DESCRIPTION>specific energy transition of species</DESCRIPTION>
+      </FIELD>
+      <FIELD name="energy_restwav" datatype="double" ID="col_16" precision="F6" ucd="em.wl" unit="m" utype="caom:plane.energy.restwav">
+        <DESCRIPTION>rest wavelength of target spectral feature (barycentric)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="dataid_title" datatype="char" arraysize="*" ID="col_17" ucd="meta.title;meta.dataset" utype="ssa:dataid.title">
+        <DESCRIPTION>Dataset name and target name</DESCRIPTION>
+      </FIELD>
+      <FIELD name="access_url" datatype="char" arraysize="*" ID="col_18" ucd="meta.ref.url" utype="ssa:access.reference">
+        <DESCRIPTION>URI (URL) used to access the dataset</DESCRIPTION>
+      </FIELD>
+      <FIELD name="access_format" datatype="char" arraysize="*" ID="col_19" ucd="meta.code.mime" utype="ssa:access.format">
+        <DESCRIPTION>MIME type of dataset</DESCRIPTION>
+      </FIELD>
+      <FIELD name="access_size" datatype="long" ID="col_20" ucd="phys.size;meta.file" unit="byte" utype="ssa:access.size">
+        <DESCRIPTION>Dataset size in bytes</DESCRIPTION>
+      </FIELD>
+      <FIELD name="texposure" datatype="double" ID="col_21" precision="F3" ucd="time.duration;obs.exposure" unit="s" utype="ssa:char.timeaxis.coverage.bounds.extent">
+        <DESCRIPTION>Total elapsed exposure time</DESCRIPTION>
+      </FIELD>
+      <FIELD name="dataid_collection" datatype="char" arraysize="*" ID="col_22" utype="ssa:dataid.collection">
+        <DESCRIPTION>IVOA Identifier of collection</DESCRIPTION>
+      </FIELD>
+      <FIELD name="dataid_date" datatype="char" arraysize="*" ID="col_23" ucd="time;meta.dataset" utype="ssa:dataid.date">
+        <DESCRIPTION>Data processing/creation date</DESCRIPTION>
+      </FIELD>
+      <FIELD name="proposal_id" datatype="char" arraysize="*" ID="col_24" ucd="meta.id;obs.proposal" utype="caom:observation.proposal.id">
+        <DESCRIPTION>Collection-specific unique proposal identifier</DESCRIPTION>
+      </FIELD>
+      <FIELD name="dataset_datamodel" datatype="char" arraysize="*" ID="col_25" utype="ssa:dataset.datamodel">
+        <DESCRIPTION>Datamodel name and version</DESCRIPTION>
+      </FIELD>
+      <FIELD name="curation_reference" datatype="char" arraysize="*" ID="col_26" ucd="meta.bib.bibcode" utype="ssa:curation.reference">
+        <DESCRIPTION>URL or Bibcode for documentation</DESCRIPTION>
+      </FIELD>
+      <FIELD name="target_name" datatype="char" arraysize="*" ID="col_27" ucd="meta.id;src" utype="ssa:target.name">
+        <DESCRIPTION>Target name</DESCRIPTION>
+      </FIELD>
+      <FIELD name="s_fov" datatype="double" ID="col_28" precision="E3" ucd="instr.fov" unit="deg" utype="ssa:char.spatialaxis.coverage.bounds.extent">
+        <DESCRIPTION>Aperture angular diameter</DESCRIPTION>
+      </FIELD>
+      <FIELD name="tstart" datatype="double" ID="col_29" precision="F6" ucd="time.start;obs.exposure" unit="d" utype="ssa:char.timeaxis.coverage.bounds.start">
+        <DESCRIPTION>Start time</DESCRIPTION>
+      </FIELD>
+      <FIELD name="tstop" datatype="double" ID="col_30" precision="F6" ucd="time.stop;obs.exposure" unit="d" utype="ssa:char.timeaxis.coverage.bounds.stop">
+        <DESCRIPTION>Stop time</DESCRIPTION>
+      </FIELD>
+      <FIELD name="tmid" datatype="double" ID="col_31" precision="F6" ucd="time.epoch" unit="d" utype="ssa:char.timeaxis.coverage.location.value">
+        <DESCRIPTION>Midpoint of exposure</DESCRIPTION>
+      </FIELD>
+      <FIELD name="texposure_eff" datatype="double" ID="col_32" precision="F6" ucd="time.duration;obs.exposure" unit="s" utype="ssa:char.timeaxis.coverage.support.extent">
+        <DESCRIPTION>Effective exposure time</DESCRIPTION>
+      </FIELD>
+      <FIELD name="coord_obs" datatype="double" arraysize="2" ID="col_33" ucd="pos.eq" unit="deg" utype="ssa:char.spatialaxis.coverage.location.value">
+        <DESCRIPTION>Observed position, e.g., RA DEC</DESCRIPTION>
+      </FIELD>
+      <FIELD name="curation_publisher" datatype="char" arraysize="*" ID="col_34" ucd="meta.curation" utype="ssa:curation.publisher">
+        <DESCRIPTION>Publisher</DESCRIPTION>
+      </FIELD>
+      <FIELD name="curation_date" datatype="char" arraysize="*" ID="col_35" ucd="meta.ref.url;meta.curation" utype="ssa:curation.date">
+        <DESCRIPTION>Date curated dataset last modified</DESCRIPTION>
+      </FIELD>
+      <FIELD name="dataid_creator" datatype="char" arraysize="*" ID="col_36" utype="ssa:dataid.creator">
+        <DESCRIPTION>Creator name</DESCRIPTION>
+      </FIELD>
+      <FIELD name="dataset_length" datatype="int" ID="col_37" utype="ssa:dataset.length">
+        <DESCRIPTION>Length of dataset</DESCRIPTION>
+      </FIELD>
+      <FIELD name="upload_row_id" datatype="long" ID="col_38"/>
+      <DATA>
+        <TABLEDATA>
+          <TR>
+            <TD>289.28571428571428</TD>
+            <TD>58.91977535280315</TD>
+            <TD>SPHEREx</TD>
+            <TD>SPHEREx</TD>
+            <TD>science</TD>
+            <TD>3</TD>
+            <TD>cube</TD>
+            <TD>Infrared</TD>
+            <TD>ivo://irsa.ipac/spherex_dr1_cube?hips5_cube-hips_20261026/3807</TD>
+            <TD>7.45500e-07</TD>
+            <TD>5.00960e-06</TD>
+            <TD></TD>
+            <TD>2.87755e-06</TD>
+            <TD>4.26410e-06</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>SPHEREx All-Sky Cube</TD>
+            <TD>https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/hips5_cube/hips_20261026/Norder5/Dir0/Npix3807_cube.fits</TD>
+            <TD>image/fits</TD>
+            <TD>320909760</TD>
+            <TD>33231591.360</TD>
+            <TD>spherex_dr1_cube</TD>
+            <TD>2026-11-01 19:01:02</TD>
+            <TD></TD>
+            <TD>SPHEREx SSDC Level 2 All-Sky Cube Pipeline</TD>
+            <TD>https://irsa.ipac.caltech.edu/Missions/spherex.html</TD>
+            <TD></TD>
+            <TD>3.578e-03</TD>
+            <TD>60789.848000</TD>
+            <TD>61174.472900</TD>
+            <TD>60982.160450</TD>
+            <TD></TD>
+            <TD>289.28571428571428 58.91977535280315</TD>
+            <TD>NASA/IPAC-IRSA</TD>
+            <TD>2026-11-03 11:29:36.635899-08</TD>
+            <TD>SSDC</TD>
+            <TD></TD>
+            <TD>1</TD>
+          </TR>
+        </TABLEDATA>
+      </DATA>
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>
